@@ -57,7 +57,7 @@ strong { font-weight: 700; }
 .ph:hover img, .card:hover .card-photo img { transform: scale(1.035); }
 
 /* ---------- Bovenbalk ---------- */
-.topbar { background: var(--latte); color: var(--olivine-dark); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 8px 16px; }
+.topbar { background: var(--latte); color: var(--olivine-dark); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; padding: 8px 16px; }
 .topbar span + span::before { content: "·"; margin: 0 12px; color: var(--olivine); }
 
 /* ---------- Header: logo, menuknoppen altijd zichtbaar ---------- */
