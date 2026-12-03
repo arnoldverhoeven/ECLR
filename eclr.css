@@ -1,9 +1,9 @@
 /* ÉCLR. | handgemaakte juwelen van Elien Van Loo, webshop op Shopzo
-   Kleuren en lettertypes volgen de huisstijl van Studio Limoen: titels in Biosta (webfontlicentie
-   nog aan te kopen, tot dan Cardo), tekst in Lato light, subtitels in hoofdletters met letterspatiëring. */
+   Kleuren en lettertypes volgen de huisstijl van Studio Limoen: titels en tekst in Lato light,
+   subtitels in hoofdletters met letterspatiëring, Morsal enkel als accent (bv. een naam). */
 
-@font-face { font-family: 'Cardo'; src: url('fonts/Cardo-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Cardo'; src: url('fonts/Cardo-Italic.woff') format('woff'); font-weight: 400; font-style: italic; font-display: swap; }
+/* Morsal: accentfont uit de huisstijl (handschrift, Letterhend Studio, gratis ook voor commercieel gebruik). */
+@font-face { font-family: 'Morsal'; src: url('fonts/Morsal.woff') format('woff'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Lato'; src: url('fonts/Lato-Light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Lato'; src: url('fonts/Lato-LightItalic.woff') format('woff'); font-weight: 300; font-style: italic; font-display: swap; }
 @font-face { font-family: 'Lato'; src: url('fonts/Lato-Regular.woff') format('woff'); font-weight: 400; font-style: normal; font-display: swap; }
@@ -29,7 +29,8 @@
   --gold-dark: var(--olivine-dark);
   --line: #ECDDD6;
   --radius: 6px;
-  --serif: 'Cardo', 'Cormorant Garamond', Georgia, serif;
+  --serif: 'Lato', system-ui, -apple-system, sans-serif;   /* titels: Lato light */
+  --accent: 'Morsal', 'Lato', cursive;                        /* accentfont, spaarzaam */
   --sans: 'Lato', system-ui, -apple-system, sans-serif;
   --wrap: 1240px;
 }
@@ -43,7 +44,7 @@ a { color: inherit; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 1.5px solid var(--gold); outline-offset: 3px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
-h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.12; margin: 0; letter-spacing: 0.005em; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 300; line-height: 1.15; margin: 0; letter-spacing: 0.01em; }
 --radius-photo: 10px;
 p { margin: 0; }
 strong { font-weight: 700; }
@@ -100,7 +101,7 @@ strong { font-weight: 700; }
 .usps { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
 .usps div { padding: 26px 22px; text-align: center; font-size: 0.86rem; color: var(--ink-soft); }
 .usps div + div { border-left: 1px solid var(--line); }
-.usps strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: var(--ink); margin-bottom: 2px; }
+.usps strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.02rem; color: var(--ink); margin-bottom: 2px; }
 
 /* ---------- Secties ---------- */
 .section { padding: 104px 0; }
@@ -125,7 +126,7 @@ strong { font-weight: 700; }
 .card-tag--out { background: var(--peach); color: var(--ink); }
 .card-body { padding-top: 16px; text-align: center; }
 .card-cat { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); }
-.card-name { font-family: var(--serif); font-size: 1.22rem; line-height: 1.25; margin: 6px 0 6px; }
+.card-name { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; line-height: 1.3; margin: 6px 0 6px; }
 .card-meta { display: flex; justify-content: center; align-items: baseline; gap: 10px; font-size: 0.92rem; }
 .card-opts { color: var(--ink-soft); font-size: 0.8rem; }
 .card-opts::before { content: '·'; margin-right: 10px; color: var(--rose); }
@@ -144,7 +145,7 @@ strong { font-weight: 700; }
 .custom > div > p { color: var(--ink-soft); }
 .steps { list-style: none; padding: 0; margin: 34px 0 36px; border-top: 1px solid rgba(43, 36, 32, 0.14); }
 .steps li { display: grid; grid-template-columns: 54px 1fr; gap: 6px; padding: 18px 0; border-bottom: 1px solid rgba(43, 36, 32, 0.14); }
-.steps .n { font-family: var(--serif); font-size: 1.3rem; color: var(--ink-soft); line-height: 1.3; }
+.steps .n { font-family: var(--serif); font-weight: 300; font-size: 1.3rem; color: var(--ink-soft); line-height: 1.3; }
 .steps strong { display: block; font-weight: 400; }
 .steps span { color: var(--ink-soft); font-size: 0.93rem; }
 
@@ -154,12 +155,12 @@ strong { font-weight: 700; }
 .about h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); margin: 16px 0 24px; }
 .about-text p { color: var(--ink-soft); }
 .about-text p + p { margin-top: 16px; }
-.about-text .lead { font-family: var(--serif); font-size: 1.4rem; line-height: 1.5; color: var(--ink); }
-.signature { margin-top: 28px; font-family: var(--serif); font-size: 1.5rem; color: var(--ink); }
+.about-text .lead { font-family: var(--serif); font-weight: 300; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
+.signature { margin-top: 24px; font-family: var(--accent); font-size: 2.2rem; line-height: 1.2; color: var(--ink); }
 
 /* ---------- De naam ---------- */
 .name { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: center; }
-.name-word { font-family: var(--serif); font-size: clamp(3.4rem, 7vw, 6rem); line-height: 1; letter-spacing: 0.06em; color: var(--ink); }
+.name-word { font-family: var(--serif); font-weight: 300; font-size: clamp(3.2rem, 6.5vw, 5.4rem); line-height: 1; letter-spacing: 0.08em; color: var(--ink); }
 .name-word small { display: block; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); margin-top: 14px; }
 .name-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
 .name-points h3 { font-size: 1.25rem; margin-bottom: 8px; }
