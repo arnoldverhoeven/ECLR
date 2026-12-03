@@ -1,0 +1,30 @@
+# ÉCLR.: statische webshop, juwelen en betalingen via de Shopzo API (api.shopzo.be).
+[build]
+  publish = "."
+
+# Foto's die Elien later via het Shopzo-dashboard oplaadt staan in Supabase Storage;
+# zo kan de image-CDN van Netlify ze verkleinen.
+[images]
+  remote_images = ["https://jbzdingkkqbmpyhrloux\\.supabase\\.co/storage/v1/object/public/.*"]
+
+# Concept: niet laten indexeren tot het eigen domein (eclrgoudsmid.be) live staat.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://jbzdingkkqbmpyhrloux.supabase.co; font-src 'self'; connect-src 'self' https://api.shopzo.be; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
