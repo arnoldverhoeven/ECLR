@@ -247,3 +247,47 @@ function productJsonLd(p) {
     }
   };
 }
+
+/* ---------- Rustig inladen bij het scrollen: tekst en foto's verschijnen deel per deel ----------
+   Wat al in beeld staat bij het laden, blijft meteen zichtbaar; de rest schuift zacht in beeld. */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const SELECTOR = [
+    '.usps > div', '.section-head > *', '.card', '.custom-photos figure', '.custom > div:last-child > *', '.steps li',
+    '.about-photo', '.about-text > *', '.name > div > *', '.name-points > div', '.name-photo', '.ig-strip a',
+    '.contact > div > *', '.contact-list li', '.page-head > *', '.filters', '.pd-gallery', '.pd-info > *',
+    '.thanks > *', '.footer-grid > div', '.center'
+  ].join(',');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+
+  function prepare(el) {
+    if (el.dataset.reveal) return;
+    el.dataset.reveal = '1';
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.9 && r.bottom > 0 && document.readyState !== 'complete' && !el.classList.contains('card')) return; // al in beeld bij het laden
+    // kleine vertraging voor elementen naast elkaar (bv. een rij productkaarten)
+    const siblings = el.parentElement ? [...el.parentElement.children].filter((c) => c.dataset.reveal) : [];
+    el.style.setProperty('--reveal-delay', `${Math.min(siblings.indexOf(el), 4) * 90}ms`);
+    el.classList.add('reveal');
+    io.observe(el);
+  }
+  function scan(root) { (root.querySelectorAll ? root.querySelectorAll(SELECTOR) : []).forEach(prepare); }
+
+  function start() {
+    document.documentElement.classList.add('reveal-on');
+    scan(document);
+    new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => {
+      if (n.nodeType !== 1) return;
+      if (n.matches && n.matches(SELECTOR)) prepare(n);
+      scan(n);
+    }))).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
