@@ -64,7 +64,7 @@ strong { font-weight: 700; }
 .site-header { position: sticky; top: 0; z-index: 30; background: rgba(251, 248, 244, 0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; gap: 24px; min-height: 84px; }
 .brand { display: block; flex: none; text-decoration: none; }
-.brand img { height: 62px; width: auto; }
+.brand img { height: 46px; width: auto; }
 .main-nav { display: flex; gap: 8px; flex: 1 1 auto; justify-content: center; min-width: 0; }
 .main-nav a { white-space: nowrap; text-decoration: none; padding: 9px 18px; background: var(--cream); color: var(--olivine-dark); border: 1px solid var(--cream); border-radius: 6px; font-size: 0.74rem; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; transition: background .2s, color .2s; }
 .main-nav a:hover { background: var(--latte); border-color: var(--latte); }
@@ -85,7 +85,7 @@ strong { font-weight: 700; }
 .text-link:hover { color: var(--gold-dark); }
 
 /* ---------- Hero ---------- */
-.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 620px; border-bottom: 1px solid var(--line); }
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; min-height: 620px; border-bottom: 1px solid var(--line); background: var(--linnen) url("img/eclr-achtergrond-linnen.jpg") center / cover no-repeat; }
 .hero-text { display: flex; flex-direction: column; justify-content: center; padding: 72px 64px 72px max(32px, calc((100vw - var(--wrap)) / 2 + 32px)); }
 .hero h1 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin: 22px 0 22px; }
 .hero p { color: var(--ink-soft); max-width: 470px; font-size: 1.06rem; }
@@ -151,7 +151,10 @@ strong { font-weight: 700; }
 
 /* ---------- Over Elien ---------- */
 .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: center; }
+.about-photo { position: relative; margin: 0; }
 .about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 30%; }
+.about-photo .about-badge { position: absolute; right: -34px; bottom: 56px; width: 128px; height: auto; aspect-ratio: 1; filter: drop-shadow(0 6px 14px rgba(43, 36, 32, .18)); }
+.about-photo figcaption { font-size: 0.78rem; color: var(--ink-soft); margin-top: 10px; }
 .about h2 { font-size: clamp(2rem, 3.4vw, 2.9rem); margin: 16px 0 24px; }
 .about-text p { color: var(--ink-soft); }
 .about-text p + p { margin-top: 16px; }
@@ -283,7 +286,7 @@ strong { font-weight: 700; }
 /* ---------- Footer ---------- */
 .site-footer { background: var(--olivine); color: #fff; padding: 76px 0 30px; font-size: 0.9rem; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px; }
-.footer-logo img { height: 58px; width: auto; margin-bottom: 20px; }
+.footer-logo img { height: 76px; width: auto; margin-bottom: 22px; }
 .site-footer p { color: #fff; max-width: 320px; }
 .site-footer h4 { margin: 0 0 14px; font-size: 0.7rem; font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; color: #fff; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -304,7 +307,7 @@ strong { font-weight: 700; }
 @media (max-width: 860px) {
   .wrap { padding: 0 22px; }
   .header-row { flex-wrap: wrap; gap: 10px 16px; min-height: 0; padding-top: 14px; padding-bottom: 12px; }
-  .brand img { height: 44px; }
+  .brand img { height: 36px; }
   .main-nav { order: 3; flex-basis: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
   .main-nav a { padding: 9px 4px; text-align: center; font-size: 0.66rem; letter-spacing: 0.1em; }
   .hero { grid-template-columns: 1fr; min-height: 0; }
@@ -340,3 +343,28 @@ strong { font-weight: 700; }
 .reveal-on .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; transition-delay: var(--reveal-delay, 0ms); }
 .reveal-on .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal-on .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Merkelementen ---------- */
+/* Bliksempatroon uit de huisstijl ("éclair") heel zacht achter het naamverhaal */
+#naam { position: relative; overflow: hidden; }
+#naam::before { content: ""; position: absolute; inset: 0; background: url("img/eclr-patroon-bliksem.png") center / 1100px auto repeat; opacity: .09; pointer-events: none; }
+#naam .wrap { position: relative; }
+
+/* Metaalkeuze op de productpagina (elk metaal is een eigen product in Shopzo) */
+.pd-values a.opt { text-decoration: none; color: inherit; display: inline-flex; align-items: baseline; gap: 6px; }
+.opt-price { font-size: 0.78rem; color: var(--ink-soft); }
+.opt[aria-pressed="true"] .opt-price { color: #fff; }
+.opt--ask { background: var(--linnen); border-color: var(--latte); }
+#pd-metal .pd-option { margin-bottom: 18px; }
+
+@media (max-width: 860px) {
+  .about-photo .about-badge { right: 12px; bottom: 44px; width: 96px; }
+}
+
+/* Kaartjes: prijs nooit afbreken; op gsm de metalen op een eigen regel */
+.card-meta { flex-wrap: wrap; row-gap: 2px; }
+.card-meta .price { white-space: nowrap; }
+@media (max-width: 860px) {
+  .card-opts { flex-basis: 100%; text-align: center; }
+  .card-opts::before { display: none; }
+}

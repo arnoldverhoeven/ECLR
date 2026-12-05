@@ -9,6 +9,6 @@
     return;
   }
   grid.innerHTML = products.length
-    ? products.slice(0, 6).map(productCard).join('')
+    ? groupModels(products).slice(0, 6).map(productCard).join('')
     : '<p class="grid-note">Binnenkort staan hier de eerste juwelen.</p>';
 })();

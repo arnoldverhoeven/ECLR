@@ -5,7 +5,7 @@ let products = [];
 
 const INTRO = {
   Ringen: 'Stacking ringen, statementringen en ringen op maat. Kies je ringmaat, of vraag Elien om raad.',
-  Oorbellen: 'Oorbellen met karakter: gehamerd, feestelijk of net heel eenvoudig.',
+  Oorbellen: 'Oorbellen met karakter: gehamerd, speels of net heel eenvoudig.',
   Kettingen: 'Hangers in een organische vorm, met of zonder initiaal of gravure.'
 };
 
@@ -30,14 +30,14 @@ function renderFilters() {
 }
 
 function apply() {
-  let list = products.filter((p) => !state.cat || p.category === state.cat);
+  let list = groupModels(products.filter((p) => !state.cat || p.category === state.cat));
   if (state.sort === 'price-asc') list = [...list].sort((a, b) => effective(a) - effective(b));
   if (state.sort === 'price-desc') list = [...list].sort((a, b) => effective(b) - effective(a));
 
   const title = state.cat || 'Alle juwelen';
   document.getElementById('shop-title').textContent = title;
   document.getElementById('crumb-current').textContent = state.cat || 'Collectie';
-  document.getElementById('shop-intro').textContent = INTRO[state.cat] || 'Handgemaakt in Diest, in goud, zilver en verguld zilver.';
+  document.getElementById('shop-intro').textContent = INTRO[state.cat] || 'Handgemaakt in Diest, in zilver en verguld zilver. In goud op aanvraag.';
   document.title = state.cat ? `${title}: handgemaakte juwelen | ÉCLR.` : 'Collectie: handgemaakte ringen, oorbellen en kettingen | ÉCLR.';
   setCanonical(state.cat ? `/collectie.html?categorie=${encodeURIComponent(state.cat)}` : '/collectie.html');
   markNav('Collectie');

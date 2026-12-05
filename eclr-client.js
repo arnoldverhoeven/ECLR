@@ -176,24 +176,65 @@ function priceHtml(p) {
     ? `<span class="price">${euro(p.sale_price_cents)}<span class="price-old">${euro(p.price_cents)}</span></span>`
     : `<span class="price">${euro(p.price_cents)}</span>`;
 }
+/* ---------- Eén juweel in meerdere metalen ----------
+   Shopzo kent (nog) geen prijs per variant. Daarom staat elk metaal als apart product in Shopzo,
+   met de naam "<model> in zilver" / "<model> in verguld zilver". De site toont ze als één juweel
+   met een keuze voor het metaal. */
+const METAL_RE = /\s+in\s+(verguld zilver|zilver|goud)$/i;
+const METAL_ORDER = ['zilver', 'verguld zilver', 'goud'];
+function modelOf(p) {
+  const m = (p.name || '').match(METAL_RE);
+  return m ? { model: p.name.replace(METAL_RE, ''), metal: m[1].toLowerCase() } : { model: p.name, metal: null };
+}
+function metalLabel(metal) { return metal ? metal.charAt(0).toUpperCase() + metal.slice(1) : ''; }
+function effectivePrice(p) { return p.sale_price_cents ?? p.price_cents; }
+function siblingsOf(p, products) {
+  const { model } = modelOf(p);
+  return products.filter((x) => modelOf(x).model === model)
+    .sort((a, b) => METAL_ORDER.indexOf(modelOf(a).metal) - METAL_ORDER.indexOf(modelOf(b).metal));
+}
+function goldOnRequest(p) { return (p.specs || []).some((s) => /^in goud$/i.test(s.label)); }
+/* Eén kaart per model (het goedkoopste metaal vooraan), in de volgorde van Shopzo. */
+function groupModels(products) {
+  const seen = new Map();
+  products.forEach((p) => {
+    const { model } = modelOf(p);
+    if (!seen.has(model)) seen.set(model, []);
+    seen.get(model).push(p);
+  });
+  return [...seen.entries()].map(([model, list]) => {
+    const sorted = [...list].sort((a, b) => METAL_ORDER.indexOf(modelOf(a).metal) - METAL_ORDER.indexOf(modelOf(b).metal));
+    const rep = sorted.find((x) => x.stock > 0) || sorted[0];
+    return { ...rep, _model: model, _siblings: sorted };
+  });
+}
+
 function productCard(p) {
+  const sibs = p._siblings && p._siblings.length > 1 ? p._siblings : null;
+  const anyInStock = sibs ? sibs.some((x) => x.stock > 0) : p.stock > 0;
   let tag = '';
-  if (p.stock <= 0) tag = '<span class="card-tag card-tag--out">Uitverkocht</span>';
+  if (!anyInStock) tag = '<span class="card-tag card-tag--out">Uitverkocht</span>';
   else if (p.sale_price_cents) tag = '<span class="card-tag">Promo</span>';
   else if (isUnique(p)) tag = '<span class="card-tag card-tag--unique">Uniek stuk</span>';
   const opt = (p.options || [])[0];
-  const optText = opt && opt.values.length > 1 ? (/maat/i.test(opt.name) ? 'In jouw maat' : `${opt.values.length} keuzes`) : '';
+  let optText = '';
+  if (sibs) optText = sibs.map((x) => modelOf(x).metal).filter(Boolean).map(metalLabel).join(' of ').replace('Verguld zilver', 'verguld');
+  else if (opt && opt.values.length > 1) optText = /maat/i.test(opt.name) ? 'In jouw maat' : `${opt.values.length} keuzes`;
+  const name = p._model || p.name;
+  const price = sibs
+    ? `<span class="price">vanaf ${euro(Math.min(...sibs.map(effectivePrice)))}</span>`
+    : priceHtml(p);
   return `
     <a class="card" href="/product.html?id=${encodeURIComponent(p.id)}">
       <div class="card-photo">
-        <img ${imgAttrs(p.image_url, 640, (p.image_alts || [])[0] || p.name)}>
+        <img ${imgAttrs(p.image_url, 640, (p.image_alts || [])[0] || name)}>
         ${galleryItems(p)[1] ? `<img class="card-alt" ${imgAttrs(galleryItems(p)[1].url, 640, '')}>` : ''}
         ${tag}
       </div>
       <div class="card-body">
         ${p.category ? `<div class="card-cat">${esc(p.category)}</div>` : ''}
-        <div class="card-name">${esc(p.name)}</div>
-        <div class="card-meta">${priceHtml(p)}${optText ? `<span class="card-opts">${esc(optText)}</span>` : ''}</div>
+        <div class="card-name">${esc(name)}</div>
+        <div class="card-meta">${price}${optText ? `<span class="card-opts">${esc(optText)}</span>` : ''}</div>
       </div>
     </a>`;
 }
@@ -279,6 +320,17 @@ function productJsonLd(p) {
     io.observe(el);
   }
   function scan(root) { (root.querySelectorAll ? root.querySelectorAll(SELECTOR) : []).forEach(prepare); }
+
+  // Vangnet: wat al voorbij gescrold is (snel scrollen, of een sprong via het menu) verschijnt ook.
+  let ticking = false;
+  function sweep() {
+    ticking = false;
+    const limit = window.innerHeight * 0.95;
+    document.querySelectorAll('.reveal:not(.is-in)').forEach((el) => {
+      if (el.getBoundingClientRect().top < limit) { el.classList.add('is-in'); io.unobserve(el); }
+    });
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
 
   function start() {
     document.documentElement.classList.add('reveal-on');

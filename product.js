@@ -10,6 +10,8 @@
     return;
   }
 
+  const { model, metal } = modelOf(p);
+  const siblings = siblingsOf(p, products);
   document.title = `${p.name} | Handgemaakt juweel | ÉCLR.`;
   document.querySelector('meta[name="description"]').setAttribute('content', (p.description || '').slice(0, 155));
   setCanonical(`/product.html?id=${encodeURIComponent(p.id)}`);
@@ -23,14 +25,30 @@
   const crumbCat = document.getElementById('pd-crumb-cat');
   crumbCat.textContent = p.category || 'Collectie';
   crumbCat.href = p.category ? categoryUrl(p.category) : '/collectie.html';
-  document.getElementById('pd-crumb-name').textContent = p.name;
+  document.getElementById('pd-crumb-name').textContent = model;
   document.getElementById('pd-cat').textContent = p.category || '';
-  document.getElementById('pd-name').textContent = p.name;
+  document.getElementById('pd-name').textContent = model;
   document.getElementById('pd-desc').textContent = p.description || '';
   document.getElementById('pd-price').innerHTML = p.sale_price_cents
     ? `${euro(p.sale_price_cents)}<span class="price-old">${euro(p.price_cents)}</span>`
     : euro(p.price_cents);
   markNav('Collectie');
+
+  /* ---- Metaal: elk metaal is een eigen product in Shopzo, hier één keuze ---- */
+  const metalEl = document.getElementById('pd-metal');
+  if (metal && (siblings.length > 1 || goldOnRequest(p))) {
+    const buttons = siblings.map((x) => {
+      const m = modelOf(x).metal;
+      const current = x.id === p.id;
+      return current
+        ? `<span class="opt" aria-current="true" aria-pressed="true">${esc(metalLabel(m))}</span>`
+        : `<a class="opt" href="/product.html?id=${encodeURIComponent(x.id)}">${esc(metalLabel(m))} <span class="opt-price">${euro(effectivePrice(x))}</span></a>`;
+    }).join('');
+    const gold = goldOnRequest(p)
+      ? `<a class="opt opt--ask" href="mailto:info@eclrgoudsmid.be?subject=${encodeURIComponent(model + ' in goud')}">Goud <span class="opt-price">op aanvraag</span></a>`
+      : '';
+    metalEl.innerHTML = `<div class="pd-option" role="group" aria-label="Metaal"><div class="pd-option-head"><strong>Metaal</strong> <span class="chosen">${esc(metalLabel(metal))}</span></div><div class="pd-values">${buttons}${gold}</div></div>`;
+  }
 
   const specs = (p.specs || []).filter((s) => s.label && s.value);
   document.getElementById('pd-specs').innerHTML = specs.map((s) => `<div><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('');
@@ -98,7 +116,7 @@
     else if (stock === 0) stockEl.textContent = 'Deze keuze is uitverkocht. Kies een andere.';
     else if (unique && stock === 1) stockEl.innerHTML = '<span class="low">Uniek stuk:</span> er is er maar één van.';
     else if (stock <= 3) stockEl.innerHTML = `<span class="low">Nog ${stock} beschikbaar.</span>`;
-    else stockEl.textContent = 'Beschikbaar. Met de hand gemaakt in Diest.';
+    else stockEl.textContent = 'Met de hand gemaakt in Diest, na je bestelling.';
   }
 
   optionsEl.addEventListener('click', (e) => {
@@ -130,7 +148,8 @@
   render();
 
   /* ---- Ook bekijken: eerst dezelfde categorie ---- */
-  const related = [...products.filter((x) => x.id !== p.id && x.category === p.category), ...products.filter((x) => x.id !== p.id && x.category !== p.category)].slice(0, 4);
+  const others = groupModels(products).filter((x) => x._model !== model);
+  const related = [...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)].slice(0, 4);
   if (related.length) {
     document.getElementById('related-grid').innerHTML = related.map(productCard).join('');
     document.getElementById('related').hidden = false;
