@@ -41,19 +41,19 @@ async function renderBag() {
     if (!p) return null;
     const v = l.variant_id ? (p.variants || []).find((x) => x.id === l.variant_id) : null;
     if (l.variant_id && !v) return null;
-    return { key: lineKey(l), p, v, qty: l.quantity, max: v ? v.stock : p.stock };
+    return { key: lineKey(l), p, v, qty: l.quantity, max: v ? v.stock : p.stock, initials: l.personalization || '' };
   }).filter(Boolean);
 
   if (!lines.length) { saveCart([]); return renderBag(); }
 
-  linesEl.innerHTML = lines.map(({ key, p, v, qty, max }) => {
+  linesEl.innerHTML = lines.map(({ key, p, v, qty, max, initials }) => {
     const unit = p.sale_price_cents ?? p.price_cents;
     const img = (v && v.image_url) || p.image_url;
     return `<div class="bag-line">
       <a href="/product.html?id=${encodeURIComponent(p.id)}"><img ${imgAttrs(img, 200, '')}></a>
       <div>
         <h3>${esc(p.name)}</h3>
-        ${v ? `<div class="variant">${esc((p.options[0] || {}).name || 'Keuze')}: ${esc(v.title)}</div>` : ''}
+        ${v ? `<div class="variant">${esc((p.options[0] || {}).name || 'Keuze')}: ${esc(initials || v.title)}</div>` : ''}
         ${qty > max ? `<div class="variant" style="color:#9A4F3D">Nog maar ${max} beschikbaar</div>` : ''}
         <div class="actions">
           <span class="stepper">

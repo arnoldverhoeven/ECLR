@@ -88,6 +88,20 @@
   const stockEl = document.getElementById('pd-stock');
   const addBtn = document.getElementById('pd-add');
 
+  /* Initiaal: verplicht tekstveld zodra "Met initiaal" gekozen is */
+  const INITIAL_RE = /\bmet\s+initia/i;
+  const personalEl = document.createElement('div');
+  personalEl.className = 'pd-personal';
+  personalEl.hidden = true;
+  personalEl.innerHTML = `<label for="pd-initials">Welke initiaal of initialen? <span class="req">verplicht</span></label>
+    <input id="pd-initials" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Bv. E of E L" aria-required="true">`;
+  optionsEl.after(personalEl);
+  const initialsEl = personalEl.querySelector('input');
+  const wantsInitials = () => variants && selected.some((x) => x && INITIAL_RE.test(x));
+  initialsEl.addEventListener('input', () => {
+    if (initialsEl.value.trim()) { personalEl.classList.remove('pd-missing'); hintEl.textContent = ''; }
+  });
+
   function renderOptions() {
     optionsEl.innerHTML = options.map((o, i) => {
       const values = o.values.filter((val) => p.variants.some((v) => v.option_values[i] === val));
@@ -106,6 +120,8 @@
   function render() {
     setGallery(variants ? galleryForSelection(p, selected) : galleryItems(p));
     if (variants) renderOptions();
+    personalEl.hidden = !wantsInitials();
+    if (personalEl.hidden) personalEl.classList.remove('pd-missing');
     const v = currentVariant();
     const stock = variants ? (v ? v.stock : null) : p.stock;
     addBtn.disabled = p.stock <= 0 || stock === 0;
@@ -138,7 +154,18 @@
       }
       const v = currentVariant();
       if (!v || v.stock <= 0) return;
-      addToCart(p.id, 1, v.id);
+      let personal = null;
+      if (wantsInitials()) {
+        const text = initialsEl.value.replace(/\s+/g, ' ').trim().toUpperCase();
+        if (!text) {
+          hintEl.textContent = 'Vul de initiaal of initialen in die Elien op je juweel mag zetten.';
+          personalEl.classList.add('pd-missing');
+          initialsEl.focus();
+          return;
+        }
+        personal = { text, label: p.name };
+      }
+      addToCart(p.id, 1, v.id, personal);
     } else {
       addToCart(p.id, 1);
     }

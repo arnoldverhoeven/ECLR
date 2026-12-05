@@ -54,14 +54,25 @@ function writeJSON(store, key, value) { try { store.setItem(key, JSON.stringify(
 /* ---------- Mandje (een lijn = product, of product + variant) ---------- */
 function getCart() { return readJSON(localStorage, CART_KEY, []); }
 function saveCart(cart) { writeJSON(localStorage, CART_KEY, cart); renderCounts(); }
-function lineKey(l) { return l.variant_id ? `${l.product_id}|${l.variant_id}` : String(l.product_id); }
-function addToCart(productId, quantity, variantId) {
+function lineKey(l) {
+  const base = l.variant_id ? `${l.product_id}|${l.variant_id}` : String(l.product_id);
+  return l.personalization ? `${base}|i:${l.personalization}` : base;
+}
+// personal = { text, label } voor juwelen met initiaal; andere initialen = aparte lijn.
+function addToCart(productId, quantity, variantId, personal) {
   const cart = getCart();
-  const key = variantId ? `${productId}|${variantId}` : String(productId);
-  const line = cart.find((l) => lineKey(l) === key);
+  const item = variantId ? { product_id: productId, variant_id: variantId, quantity } : { product_id: productId, quantity };
+  if (personal && personal.text) { item.personalization = personal.text; item.personal_label = personal.label || ''; }
+  const line = cart.find((l) => lineKey(l) === lineKey(item));
   if (line) line.quantity += quantity;
-  else cart.push(variantId ? { product_id: productId, variant_id: variantId, quantity } : { product_id: productId, quantity });
+  else cart.push(item);
   saveCart(cart);
+}
+// Initialen bovenaan de opmerking, zodat Elien ze in de bestelling ziet.
+function personalizationNote(cart) {
+  const parts = cart.filter((l) => l.personalization)
+    .map((l) => `${l.personal_label || 'Juweel'}${l.quantity > 1 ? ` (${l.quantity}x)` : ''}: ${l.personalization}`);
+  return parts.length ? `Initialen | ${parts.join(' | ')}` : '';
 }
 function setLineQuantity(key, quantity) {
   let cart = getCart();
@@ -100,7 +111,7 @@ async function shopzoCheckout(details) {
       seller: SHOPZO_SELLER,
       customer: { name: details.name, email: details.email, phone: details.phone },
       shipping,
-      note: details.note || null,
+      note: [personalizationNote(cart), details.note].filter(Boolean).join('\n').slice(0, 500) || null,
       locale: 'nl',
       items: cart.map((l) => (l.variant_id
         ? { product_id: l.product_id, variant_id: l.variant_id, quantity: l.quantity }
