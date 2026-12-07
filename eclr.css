@@ -3,6 +3,7 @@
    subtitels in hoofdletters met letterspatiëring, Morsal enkel als accent (bv. een naam). */
 
 /* Morsal: accentfont uit de huisstijl (handschrift, Letterhend Studio, gratis ook voor commercieel gebruik). */
+@font-face { font-family: 'Blosta'; src: url('fonts/Blosta.woff2') format('woff2'), url('fonts/Blosta.woff') format('woff'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Morsal'; src: url('fonts/Morsal.woff') format('woff'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Lato'; src: url('fonts/Lato-Light.woff') format('woff'); font-weight: 300; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Lato'; src: url('fonts/Lato-LightItalic.woff') format('woff'); font-weight: 300; font-style: italic; font-display: swap; }
@@ -163,7 +164,7 @@ strong { font-weight: 700; }
 
 /* ---------- De naam ---------- */
 .name { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: center; }
-.name-word { font-family: var(--serif); font-weight: 300; font-size: clamp(3.2rem, 6.5vw, 5.4rem); line-height: 1; letter-spacing: 0.08em; color: var(--ink); }
+.name-word { font-family: 'Blosta', var(--serif); font-weight: 400; font-size: clamp(3.2rem, 6.5vw, 5.4rem); line-height: 1; letter-spacing: 0.08em; color: var(--ink); }
 .name-word small { display: block; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); margin-top: 14px; }
 .name-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
 .name-points h3 { font-size: 1.25rem; margin-bottom: 8px; }
