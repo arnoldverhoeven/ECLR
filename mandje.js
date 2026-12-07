@@ -36,6 +36,12 @@ async function renderBag() {
     return;
   }
 
+  // Alle keuzes tonen (bv. Ringmaat: 54 | Afwerking: Mat); bij een initiaal de letters zelf.
+  const variantLabel = (p, v, initials) => (p.options || []).map((o, i) => {
+    const val = (v.option_values || [])[i] || '';
+    return `${o.name}: ${initials && /met\s+initia/i.test(val) ? initials : val}`;
+  }).filter((t) => !/: $/.test(t)).join(' | ') || v.title;
+
   const lines = cart.map((l) => {
     const p = products.find((x) => x.id === l.product_id);
     if (!p) return null;
@@ -53,7 +59,7 @@ async function renderBag() {
       <a href="/product.html?id=${encodeURIComponent(p.id)}"><img ${imgAttrs(img, 200, '')}></a>
       <div>
         <h3>${esc(p.name)}</h3>
-        ${v ? `<div class="variant">${esc((p.options[0] || {}).name || 'Keuze')}: ${esc(initials || v.title)}</div>` : ''}
+        ${v ? `<div class="variant">${esc(variantLabel(p, v, initials))}</div>` : ''}
         ${qty > max ? `<div class="variant" style="color:#9A4F3D">Nog maar ${max} beschikbaar</div>` : ''}
         <div class="actions">
           <span class="stepper">
