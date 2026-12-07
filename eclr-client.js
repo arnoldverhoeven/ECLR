@@ -20,7 +20,7 @@ function categoryUrl(cat) { return `/collectie.html?categorie=${encodeURICompone
 let SHOPZO_STORE = {
   checkout_enabled: false,
   shipping_fee_cents: 495,
-  free_shipping_threshold_cents: 7500,
+  free_shipping_threshold_cents: null,
   pickup_enabled: true,
   pickup_instructions: null,
   ships_to_countries: ['BE'],
