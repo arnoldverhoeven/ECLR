@@ -110,7 +110,7 @@ form.addEventListener('submit', async (e) => {
   const phone = val('f-phone');
   if (!name || !email) return fail('Vul je naam en e-mailadres in.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Dat e-mailadres klopt niet helemaal.');
-  if (m === 'pickup' && !phone) return fail('Vul je gsm-nummer in, zodat Elien een afhaalmoment kan afspreken.');
+  if (m === 'pickup' && !phone) return fail('Vul je gsm-nummer in, zodat we een afhaalmoment kunnen afspreken.');
   const address = { name, street: val('f-street'), house_number: val('f-number'), postal_code: val('f-postal'), city: val('f-city'), country: 'BE' };
   if (m === 'ship' && (!address.street || !address.house_number || !address.postal_code || !address.city)) return fail('Vul je volledige adres in.');
 

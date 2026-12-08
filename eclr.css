@@ -161,10 +161,12 @@ strong { font-weight: 700; }
 .about-text p + p { margin-top: 16px; }
 .about-text .lead { font-family: var(--serif); font-weight: 300; font-size: 1.3rem; line-height: 1.5; color: var(--ink); }
 .signature { margin-top: 24px; font-family: var(--accent); font-size: 2.2rem; line-height: 1.2; color: var(--ink); }
+/* Morsal tekent de E links buiten haar vak: ruimte geven, anders snijdt Safari ze af tijdens het invloeien */
+.signature { padding: 0.3em 0.25em; margin: calc(24px - 0.3em) 0 -0.3em -0.25em; }
 
 /* ---------- De naam ---------- */
 .name { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 72px; align-items: center; }
-.name-word { font-family: 'Blosta', var(--serif); font-weight: 400; font-size: clamp(3.2rem, 6.5vw, 5.4rem); line-height: 1; letter-spacing: 0.08em; color: var(--ink); }
+.name-word { font-family: 'Blosta', var(--serif); font-weight: 400; font-size: clamp(3.2rem, 6.5vw, 5.4rem); line-height: 1; letter-spacing: 0.08em; color: var(--olivine); }
 .name-word small { display: block; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-soft); margin-top: 14px; }
 .name-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
 .name-points h3 { font-size: 1.25rem; margin-bottom: 8px; }

@@ -127,7 +127,7 @@
     addBtn.disabled = p.stock <= 0 || stock === 0;
     addBtn.textContent = p.stock <= 0 ? 'Uitverkocht' : stock === 0 ? 'Niet meer beschikbaar in deze keuze' : 'In mijn mandje';
     const unique = isUnique(p);
-    if (p.stock <= 0) stockEl.textContent = 'Dit juweel is uitverkocht. Vraag Elien gerust of ze er nog een kan maken.';
+    if (p.stock <= 0) stockEl.textContent = 'Dit juweel is uitverkocht. Vraag gerust of er nog een gemaakt kan worden.';
     else if (stock === null) stockEl.textContent = `Kies eerst je ${options[selected.findIndex((x) => !x)].name.toLowerCase()}.`;
     else if (stock === 0) stockEl.textContent = 'Deze keuze is uitverkocht. Kies een andere.';
     else if (unique && stock === 1) stockEl.innerHTML = '<span class="low">Uniek stuk:</span> er is er maar één van.';
@@ -158,7 +158,7 @@
       if (wantsInitials()) {
         const text = initialsEl.value.replace(/\s+/g, ' ').trim().toUpperCase();
         if (!text) {
-          hintEl.textContent = 'Vul de initiaal of initialen in die Elien op je juweel mag zetten.';
+          hintEl.textContent = 'Vul de initiaal of initialen in die op je juweel mogen komen.';
           personalEl.classList.add('pd-missing');
           initialsEl.focus();
           return;

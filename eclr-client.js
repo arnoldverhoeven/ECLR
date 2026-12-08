@@ -122,7 +122,7 @@ async function shopzoCheckout(details) {
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const msg = data.error || '';
-    if (/mollie/i.test(msg)) throw new Error('Online betalen is nog niet geactiveerd. Je mandje blijft bewaard; stuur Elien gerust een berichtje.');
+    if (/mollie/i.test(msg)) throw new Error('Online betalen is nog niet geactiveerd. Je mandje blijft bewaard; stuur ons gerust een berichtje.');
     if (/stock/i.test(msg)) throw new Error('Een van de stukken in je mandje is intussen niet meer (genoeg) beschikbaar. Pas je mandje aan en probeer opnieuw.');
     if (/pickup/i.test(msg)) throw new Error('Afhalen is op dit moment niet mogelijk. Kies voor verzending.');
     throw new Error(msg || 'Afrekenen lukte niet. Probeer het zo meteen opnieuw.');

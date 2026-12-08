@@ -4,7 +4,7 @@ const state = { cat: params.get('categorie') || '', sort: params.get('sorteer') 
 let products = [];
 
 const INTRO = {
-  Ringen: 'Stacking ringen, statementringen en ringen op maat. Kies je ringmaat, of vraag Elien om raad.',
+  Ringen: 'Stacking ringen, statementringen en ringen op maat. Kies je ringmaat, of vraag gerust om raad.',
   Oorbellen: 'Oorbellen met karakter: gehamerd, speels of net heel eenvoudig.',
   Kettingen: 'Hangers in een organische vorm, met of zonder initiaal of gravure.'
 };
@@ -44,7 +44,7 @@ function apply() {
 
   document.getElementById('shop-grid').innerHTML = list.length
     ? list.map(productCard).join('')
-    : `<p class="grid-note">Hier staat nog niets online. Op zoek naar iets speciaals? <a class="text-link" href="mailto:info@eclrgoudsmid.be">Mail Elien</a>.</p>`;
+    : `<p class="grid-note">Hier staat nog niets online. Op zoek naar iets speciaals? <a class="text-link" href="mailto:info@eclrgoudsmid.be">Stuur een mailtje</a>.</p>`;
   syncUrl();
 }
 
