@@ -26,3 +26,10 @@
   for = "/img/*"
   [headers.values]
     Cache-Control = "public, max-age=86400"
+
+# Het tijdelijke netlify-adres stuurt door naar het eigen domein.
+[[redirects]]
+  from = "https://eclrgoudsmid.netlify.app/*"
+  to = "https://eclrgoudsmid.be/:splat"
+  status = 301
+  force = true
