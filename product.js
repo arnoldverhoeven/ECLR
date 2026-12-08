@@ -12,6 +12,8 @@
 
   const { model, metal } = modelOf(p);
   const siblings = siblingsOf(p, products);
+  const gaItem = { item_id: p.id, item_name: p.name, item_category: p.category || '', price: (p.sale_price_cents ?? p.price_cents) / 100 };
+  if (window.eclrTrack) eclrTrack('view_item', { currency: 'EUR', value: gaItem.price, items: [gaItem] });
   document.title = `${p.name} | Handgemaakt juweel | ÉCLR.`;
   const canon = document.getElementById('canonical');
   if (canon) canon.href = `${SITE_URL}/product.html?id=${encodeURIComponent(p.id)}`;
@@ -171,6 +173,7 @@
     } else {
       addToCart(p.id, 1);
     }
+    if (window.eclrTrack) eclrTrack('add_to_cart', { currency: 'EUR', value: gaItem.price, items: [Object.assign({ quantity: 1, item_variant: variants ? (currentVariant() || {}).title : undefined }, gaItem)] });
     location.href = '/mandje.html';
   });
 
