@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Disallow: /mandje.html
+Disallow: /bedankt.html
+
+Sitemap: https://eclrgoudsmid.be/sitemap.xml

@@ -13,6 +13,8 @@
   const { model, metal } = modelOf(p);
   const siblings = siblingsOf(p, products);
   document.title = `${p.name} | Handgemaakt juweel | ÉCLR.`;
+  const canon = document.getElementById('canonical');
+  if (canon) canon.href = `${SITE_URL}/product.html?id=${encodeURIComponent(p.id)}`;
   document.querySelector('meta[name="description"]').setAttribute('content', (p.description || '').slice(0, 155));
   setCanonical(`/product.html?id=${encodeURIComponent(p.id)}`);
   if (!document.querySelector('script[data-product-ld]')) {

@@ -160,7 +160,7 @@ function sortByCategory(list) {
 
 /* ---------- Foto's: verkleind via de image-CDN van Netlify, origineel als reserve ---------- */
 const OWN_HOSTS = ['https://eclrgoudsmid.be/', 'https://www.eclrgoudsmid.be/', 'https://eclrgoudsmid.netlify.app/'];
-const SITE_URL = 'https://eclrgoudsmid.netlify.app';
+const SITE_URL = 'https://eclrgoudsmid.be';
 function optImg(url, width) {
   if (!url) return url;
   let path = null;
