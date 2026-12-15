@@ -148,7 +148,7 @@
     render();
   });
 
-  addBtn.addEventListener('click', () => {
+  addBtn.addEventListener('click', async () => {
     if (variants) {
       const missing = options.find((o, i) => !selected[i]);
       if (missing) {
@@ -173,9 +173,12 @@
     } else {
       addToCart(p.id, 1);
     }
-    if (window.eclrTrack) eclrTrack('add_to_cart', { currency: 'EUR', value: gaItem.price, items: [Object.assign({ quantity: 1, item_variant: variants ? (currentVariant() || {}).title : undefined }, gaItem)] });
+    addBtn.disabled = true;
+    if (window.eclrTrackThen) await eclrTrackThen('add_to_cart', { currency: 'EUR', value: gaItem.price, items: [Object.assign({ quantity: 1, item_variant: variants ? (currentVariant() || {}).title : undefined }, gaItem)] });
     location.href = '/mandje.html';
   });
+  // Terug via de knop 'vorige': knop weer bruikbaar maken.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) render(); });
 
   render();
 

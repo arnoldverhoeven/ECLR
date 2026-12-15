@@ -31,6 +31,20 @@
     try { gtag('event', name, params || {}); } catch (e) {}
   };
 
+  // Zelfde, maar wacht tot Analytics de hit verstuurd heeft (max. 600 ms).
+  // Nodig wanneer de pagina meteen daarna wegnavigeert (mandje, Mollie),
+  // anders gaat de hit verloren.
+  window.eclrTrackThen = function (name, params) {
+    return new Promise(function (resolve) {
+      var done = false;
+      function finish() { if (!done) { done = true; resolve(); } }
+      setTimeout(finish, 600);
+      try {
+        gtag('event', name, Object.assign({}, params || {}, { transport_type: 'beacon', event_callback: finish }));
+      } catch (e) { finish(); }
+    });
+  };
+
   function setConsent(granted) {
     store(granted ? 'granted' : 'denied');
     gtag('consent', 'update', { analytics_storage: granted ? 'granted' : 'denied' });

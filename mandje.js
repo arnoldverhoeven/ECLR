@@ -117,9 +117,10 @@ form.addEventListener('submit', async (e) => {
   const btn = document.getElementById('f-submit');
   btn.disabled = true;
   btn.textContent = 'Even geduld…';
-  if (window.eclrTrack) eclrTrack('begin_checkout', { currency: 'EUR', value: subtotal / 100, shipping_method: m });
+  const tracked = window.eclrTrackThen ? eclrTrackThen('begin_checkout', { currency: 'EUR', value: subtotal / 100, shipping_method: m }) : Promise.resolve();
   try {
     const { checkout_url } = await shopzoCheckout({ method: m, name, email, phone, address, note: val('f-note') });
+    await tracked;
     location.href = checkout_url;
   } catch (err) {
     fail(err.message);
